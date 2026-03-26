@@ -1,0 +1,210 @@
+1.Write a R program to create two 2x3 matrix and add, subtract, multiply and divide the matrices.
+
+Answer : 
+m1 <- matrix(c(1,2,3,4,5,6), nrow=2, ncol=3)
+m2 <- matrix(c(6,5,4,3,2,1), nrow=2, ncol=3)
+print(m1)
+print(m2)
+print("Addition")
+print(m1 + m2)
+print("Subtraction")
+print(m1 - m2)
+print("Multiplication")
+print(m1 * m2)
+print("Division")
+print(m1 / m2)
+
+
+2.Write a R program to calculate the multiplication table using a function.
+
+Answers : 
+table_fun <- function(n)
+{
+  for(i in 1:10)
+  {
+    print(paste(n, "x", i, "=", n*i))
+  }
+}
+table_fun(5)
+
+
+3.Write a R program to find Sum, Mean and Product of a Vector. Also find Minimum and maximum of a vector.
+Answer : 
+v <- c(2,4,6,8,10)
+print(sum(v))
+print(mean(v))
+print(prod(v))
+print(min(v))
+print(max(v))
+
+
+4.Write a R program to find the minimum and the maximum of a Vector. Also sort a Vector in ascending and descending order.
+Answer : 
+v <- c(5,2,8,1,9)
+print(min(v))
+print(max(v))
+print(sort(v))
+print(sort(v, decreasing=TRUE))
+
+5.Write R Program to find the factorial of a number.
+Answer : 
+n <- 5
+fact <- 1
+for(i in 1:n)
+{
+  fact <- fact * i
+}
+print(fact)
+
+6.Write a R Program to print the Fibonacci Series.
+Answer: 
+n <- 10
+a <- 0
+b <- 1
+for(i in 1:n)
+{
+  print(a)
+  temp <- a + b
+  a <- b
+  b <- temp
+}
+
+7.Write R Program to check 3 digit armstrong number.
+Answer :
+num <- 153
+temp <- num
+sum <- 0
+while(temp > 0)
+{
+  r <- temp %% 10
+  sum <- sum + r^3
+  temp <- temp %/% 10
+}
+if(sum == num)
+{
+  print("Armstrong")
+}
+else
+{
+  print("Not Armstrong")
+} 
+
+
+8.Write a python program to implement Data Splitting: Split the given dataset into train set and test set which is of 70% & 30% respectively and print them. [use play_tennis dataset]
+
+Answer : 
+from sklearn.model_selection import train_test_split
+import pandas as pd
+data = {
+    "Outlook":["Sunny","Sunny","Overcast","Rain"],
+    "Temp":["Hot","Hot","Hot","Mild"],
+    "Play":["No","No","Yes","Yes"]
+}
+df = pd.DataFrame(data)
+train, test = train_test_split(df, test_size=0.3)
+print("Train")
+print(train)
+print("Test")
+print(test)
+
+9.Write a python program to implement Reshaping/Transform data- Conversion of Categorical values in Numeric format for a given dataset.
+Answer : 
+import pandas as pd
+data = {
+    "Outlook":["Sunny","Rain","Overcast"],
+    "Play":["Yes","No","Yes"]
+}
+df = pd.DataFrame(data)
+df["Outlook"] = df["Outlook"].astype("category").cat.codes
+df["Play"] = df["Play"].astype("category").cat.codes
+print(df)
+
+10.Write a Program to implement Data cleaning -find all null values/missing values in a given dataset and remove them. [use diabetes_null_values dataset]
+Answer :
+import pandas as pd
+data = {
+    "A":[1,2,None,4],
+    "B":[5,None,7,8]
+}
+df = pd.DataFrame(data)
+print("Before")
+print(df)
+df = df.dropna()
+print("After")
+print(df) 
+
+11.Write a program in python to apply simple linear regression and predict the Score of the student if he/she has studied 9 hours.
+Data: Student={ ‘Hours’ : [1, 2, 3, 4, 5, 6, 7, 8], ‘Scores’ : [50, 55, 60, 65, 70, 75, 80, 85] }
+Answer : 
+import pandas as pd
+from sklearn.linear_model import LinearRegression
+data = {
+    "Hours":[1,2,3,4,5,6,7,8],
+    "Scores":[50,55,60,65,70,75,80,85]}
+df = pd.DataFrame(data)
+X = df[["Hours"]]
+y = df["Scores"]
+model = LinearRegression()
+model.fit(X,y)
+print(model.predict([[9]]))
+
+12.Use Naïve Bayes algorithm to predict [0:Overcast, 2:Mild] tuple belongs to which class whether to play the sports or not.
+Data: weather=['Sunny','Sunny','Overcast','Rainy','Rainy','Rainy','Overcast','Sunny','Sunny','Rainy','Sunny','Overcast','Overcast','Rainy'], temp=['Hot','Hot','Hot','Mild','Cool','Cool','Cool','Mild','Cool','Mild','Mild','Mild','Hot','Mild'], play=['No','No','Yes','Yes','Yes','No','Yes','No','Yes','Yes','Yes','Yes','Yes','No']
+
+Answer : 
+from sklearn.naive_bayes import GaussianNB
+from sklearn.preprocessing import LabelEncoder
+import pandas as pd
+weather=['Sunny','Sunny','Overcast','Rainy']
+temp=['Hot','Hot','Hot','Mild']
+play=['No','No','Yes','Yes']
+df = pd.DataFrame({
+    "weather":weather,
+    "temp":temp,
+    "play":play})
+le = LabelEncoder()
+df["weather"] = le.fit_transform(df["weather"])
+df["temp"] = le.fit_transform(df["temp"])
+df["play"] = le.fit_transform(df["play"])
+X = df[["weather","temp"]]
+y = df["play"]
+model = GaussianNB()
+model.fit(X,y)
+print(model.predict([[0,2]]))
+
+13.Write a python program to implement the KNeighborsClassifier Model using Iris Dataset. Check Model Accuracy and Confusion Matrix.
+Answer : 
+from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.metrics import accuracy_score,confusion_matrix
+iris = load_iris()
+X = iris.data
+y = iris.target
+X_train,X_test,y_train,y_test = train_test_split(X,y,test_size=0.3)
+model = KNeighborsClassifier()
+model.fit(X_train,y_train)
+pred = model.predict(X_test)
+print(accuracy_score(y_test,pred))
+print(confusion_matrix(y_test,pred))
+
+14.Write a program in python to apply multiple linear regression using following dataset and Predict the house price for a house with 3 bedrooms and a flat size of 850.
+Data: x = [[1, 700], [2, 800], [3, 900], [4, 600], [5, 800]], y = ([30000, 35000, 40000, 45000, 50000])
+Answer : 
+from sklearn.linear_model import LinearRegression
+x = [[1,700],[2,800],[3,900],[4,600],[5,800]]
+y = [30000,35000,40000,45000,50000]
+model = LinearRegression()
+model.fit(x,y)
+print(model.predict([[3,850]]))
+
+15.Write a Python Programme to read the Iris.csv dataset and apply Apriori algorithm.
+Answer : 
+import pandas as pd
+from mlxtend.frequent_patterns import apriori
+df = pd.read_csv("Iris.csv")
+df = pd.get_dummies(df)
+result = apriori(df, min_support=0.5, use_colnames=True)
+print(result)
+
+
